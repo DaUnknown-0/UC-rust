@@ -1,0 +1,10 @@
+<Project>
+  <!-- the version of the mod, all four numbers: mods/<RustMod>/version.txt, the same file the native part reads -->
+  <PropertyGroup Condition="'$(RustMod)' != ''">
+    <VersionFile>$(MSBuildThisFileDirectory)../../mods/$(RustMod)/version.txt</VersionFile>
+    <Version>$([System.IO.File]::ReadAllText('$(VersionFile)').Trim())</Version>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+  </PropertyGroup>
+</Project>

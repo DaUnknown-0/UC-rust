@@ -1,0 +1,26 @@
+[package]
+name = "uc-main"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+il2.workspace = true
+game.workspace = true
+tor.workspace = true
+kit.workspace = true
+common.workspace = true
+uc-base.workspace = true
+uc-impostors = { path = "../impostors" }
+uc-tricksters = { path = "../tricksters" }
+uc-crew = { path = "../crew" }
+uc-night = { path = "../night" }
+uc-modifiers = { path = "../modifiers" }
+uc-looks = { path = "../looks", optional = true }
+uc-help = { path = "../help", optional = true }
+
+# Everything, except for a build while one of the two is being worked on (`dll-uc` without them).
+[features]
+default = ["looks", "help"]
+looks = ["dep:uc-looks"]
+help = ["dep:uc-help"]

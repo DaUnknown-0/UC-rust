@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- the shared host: beside this folder in the workshop, in the submodule `core` in the repository of one mod -->
+    <RustHost>$(MSBuildThisFileDirectory)../host</RustHost>
+    <RustHost Condition="!Exists('$(RustHost)')">$(MSBuildThisFileDirectory)../../core/loader/host</RustHost>
+    <TorDll>$(MSBuildThisFileDirectory)../../../TheOtherRoles-main/TheOtherRoles-main/TheOtherRoles/bin/Debug/net6.0/TheOtherRoles.dll</TorDll>
+    <TorDll Condition="!Exists('$(TorDll)')">$(MSBuildThisFileDirectory)../../lib/TheOtherRoles.dll</TorDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.697" />
+    <Reference Include="TorRustHost"><HintPath>$(RustHost)/bin/Release/net6.0/TorRustHost.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

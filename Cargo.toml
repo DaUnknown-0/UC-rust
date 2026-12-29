@@ -1,0 +1,54 @@
+[workspace]
+resolver = "2"
+members = ["crates/common", "crates/game", "crates/il2", "crates/kit", "crates/tor", "mods/uc/base", "mods/uc/crew", "mods/uc/dll", "mods/uc/help", "mods/uc/impostors", "mods/uc/looks", "mods/uc/main", "mods/uc/modifiers", "mods/uc/night", "mods/uc/tricksters"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+il2 = { path = "crates/il2" }
+game = { path = "crates/game" }
+tor = { path = "crates/tor" }
+kit = { path = "crates/kit" }
+# what the mods share
+common = { path = "crates/common" }
+uc-base = { path = "mods/uc/base" }
+# what Halloween and Cold Case share
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "none"
+debug = "line-tables-only"
+
+# Windows, downloads, options, texts: they do not run in every frame, so small beats fast.
+[profile.release.package.kit]
+opt-level = "s"
+[profile.release.package.uc-looks]
+opt-level = "s"
+[profile.release.package.uc-help]
+opt-level = "s"
+[profile.release.package.uc-main]
+opt-level = "s"
+
+# FAST=1 tools/build.sh: for functional tests, not for measurements and not for release
+[profile.fast]
+inherits = "release"
+opt-level = 1
+lto = "off"
+codegen-units = 64
+incremental = true
+# switches on what is only for tests: il2::on_test!
+debug-assertions = true
+overflow-checks = false
+
+# What tools/bau.sh builds.
+[profile.nacht]
+inherits = "fast"
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,32 @@
+--- a/loader/host/Thunks.cs
++++ b/loader/host/Thunks.cs
+@@ -151,7 +151,7 @@
+         return Pointer(dm);
+     }
+ 
+-    /// <summary>"addr|Type|field": where a static number or plain struct lives. That memory never moves.</summary>
++    /// <summary>"addr|Type|field": where a static number or plain struct lives. Numbers never move, a struct sits in a box the collector may move, so that box gets pinned.</summary>
+     private static unsafe IntPtr Address(string[] p)
+     {
+         var t = Find(p[1]);
+@@ -160,9 +160,19 @@
+         if (!f.IsStatic || f.IsLiteral || Native(f.FieldType) == typeof(IntPtr) && f.FieldType != typeof(IntPtr)) throw new NotSupportedException($"{p[1]}.{p[2]} has no fixed address");
+         var dm = new DynamicMethod("addr", typeof(IntPtr), Type.EmptyTypes, typeof(Thunks).Module, true);
+         var il = dm.GetILGenerator();
+-        il.Emit(OpCodes.Ldsflda, f); il.Emit(OpCodes.Conv_U); il.Emit(OpCodes.Ret);
++        var hold = il.DeclareLocal(f.FieldType.MakeByRefType(), true);
++        il.Emit(OpCodes.Ldsflda, f); il.Emit(OpCodes.Stloc, hold); il.Emit(OpCodes.Ldloc, hold); il.Emit(OpCodes.Conv_U);
++        if (!f.FieldType.IsPrimitive && !f.FieldType.IsEnum) { il.Emit(OpCodes.Ldtoken, f.FieldType); il.Emit(OpCodes.Call, typeof(Thunks).GetMethod(nameof(PinBox), All)!); }
++        il.Emit(OpCodes.Ret);
+         return (IntPtr)dm.Invoke(null, null)!;
+     }
++    /// <summary>The caller holds the value still. In front of a boxed value stands its type, that is how we know the box.</summary>
++    private static unsafe IntPtr PinBox(IntPtr value, RuntimeTypeHandle type)
++    {
++        var box = value - IntPtr.Size;
++        if (*(IntPtr*)box == type.Value) GCHandle.Alloc(System.Runtime.CompilerServices.Unsafe.Read<object>(&box), GCHandleType.Pinned);
++        return value;
++    }
+ 
+     /// <summary>"all|ContainerType": int f(handle, buffer, room for how many), copies every element (a dictionary: key, value) as 4-byte slots.</summary>
+     private static IntPtr All_(string[] p)

@@ -1,0 +1,12 @@
+[package]
+name = "kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+il2.workspace = true
+miniz_oxide = "0.8"
+lewton = "0.10"
+sha2 = { version = "0.10", default-features = false }
+regex-lite = "0.1"

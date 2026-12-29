@@ -1,0 +1,20 @@
+# Bauergebnisse
+target/
+out/
+bin/
+obj/
+__pycache__/
+
+# nie einchecken: Spieldateien, fremde DLLs, Protokolle, Schlüssel
+lib/
+*.dll
+*.exe
+*.dmp
+*.log
+runs/
+local.json
+.env
+
+.vs/
+.idea/
+.claude/

@@ -1,0 +1,6 @@
+# Among Us 4.7.0 ist ein 32-Bit-Prozess. crt-static: keine Abhaengigkeit von einer installierten vcruntime.
+[build]
+target = "i686-pc-windows-msvc"
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static,+sse3,+ssse3,+sse4.1", "-C", "link-arg=/OPT:REF,ICF"]
