@@ -42,8 +42,10 @@ internal static class Thunks
         if (Type.GetType(name) is { } known) return known;
         bool mod = Array.Exists(Mods, name.StartsWith);
         return AppDomain.CurrentDomain.GetAssemblies().Where(a => !mod || !a.IsDynamic && a.Location.StartsWith(BepInEx.Paths.PluginPath, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(a => Array.IndexOf(First, a.GetName().Name) is >= 0 and var i ? i : First.Length).Select(a => a.GetType(name)).FirstOrDefault(x => x != null) ?? Engine(name) ?? throw new TypeLoadException("no type " + name);
+            .OrderBy(a => Array.IndexOf(First, a.GetName().Name) is >= 0 and var i ? i : First.Length).Select(a => a.GetType(name)).FirstOrDefault(x => x != null) ?? Engine(name) ?? (mod ? null : Game(name)) ?? throw new TypeLoadException("no type " + name);
     }
+    /// <summary>A mod that starts before anything in .NET has used a class of the game: the game's own classes are not loaded yet either.</summary>
+    private static Type Game(string name) { try { return Assembly.Load("Assembly-CSharp").GetType(name); } catch { return null; } }
     /// <summary>Without a mod in C# that uses it, a module of the engine is not loaded yet (AudioClip).</summary>
     private static Type Engine(string name)
     {
