@@ -3,7 +3,7 @@ using BepInEx;
 
 namespace UnknownsCollection;
 
-[BepInPlugin("com.tormod.unknownscollection", "Unknown's Collection", "1.7.1")]
+[BepInPlugin("com.tormod.unknownscollection", "Unknown's Collection", "2.0.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency("me.eisbison.theotherroles")]
 public class UnknownsCollectionPlugin : TorRust.RustPlugin

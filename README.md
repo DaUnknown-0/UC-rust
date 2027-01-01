@@ -1,19 +1,19 @@
 # UC-rust
 
-Unknown's Collection in Rust, a **test version**. It continues the C# mod [UnknownsCollection](https://github.com/DaUnknown-0/UnknownsCollection).
+Unknown's Collection in Rust. It continues the C# mod [UnknownsCollection](https://github.com/DaUnknown-0/UnknownsCollection), which gets no new versions any more.
 
 ## Playing it
 
-* **You have our C# mods:** in the main menu open the Mod Manager of TOR - Forgotten Fixes (1.10.0 or newer, [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest)),
-  press "Rust Test Version" and restart. All our mods that are installed change over together, the same button leads back. If a start does not reach the main menu, the C# mods come back by themselves.
+* **You have our C# mods:** update them in the Mod Manager of TOR - Forgotten Fixes. The last C# versions (Forgotten Fixes 1.10.1, [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest), and its siblings)
+  fetch the Rust versions by themselves and ask for a restart. All our mods that are installed change over together, the settings stay. If a start does not reach the main menu, the C# mods come back by themselves.
 * **New installation:** install The Other Roles 4.8.0 from [its release page](https://github.com/TheOtherRolesAU/TheOtherRoles/releases), then unpack `tor-mods-rust-setup.zip` from the newest release of
   [FF-rust](https://github.com/DaUnknown-0/FF-rust/releases/latest) into the folder of the game.
 
 The Other Roles is switched when every mod that builds on it is in Rust, its pictures and sounds come from the copy of the player. Please do not unpack the other files by hand.
 
-Every mod has its own releases and its own version: three numbers for a full version, a fourth for the test versions after it. The Mod Manager shows and installs the updates one by one. Players need
-the same version of each mod they both have, and a mod in Rust only fits the same mod in Rust; the Mod-Sync in the lobby fetches the version of the host. The Rust version exists for the 32-bit game
-(Steam, itch.io).
+Every mod has its own releases and its own version: three numbers for a full version, a fourth for the test versions after it, which the Mod Manager only offers with "Test Versions" on. It shows and
+installs the updates one by one. Players need the same version of each mod they both have, and a mod in Rust only fits the same mod in Rust; the Mod-Sync in the lobby fetches the version of the host.
+The Rust versions exist for the 32-bit game (Steam, itch.io). In the 64-bit game (Epic Games, Microsoft Store) the last C# versions stay.
 
 ## Building it
 
